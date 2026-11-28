@@ -47,7 +47,7 @@ app.all("/mcp", async (req, res) => {
     const expectedKey = process.env.MCP_API_KEY;
     const providedKey = req.headers["x-api-key"];
 
-    if (!expectedKey || providedKey !== `Bearer ${expectedKey}`) {
+    if (!expectedKey || providedKey !== expectedKey) {
         return res.status(401).json({
             success: false,
             message: "Unauthorized MCP connection.",
