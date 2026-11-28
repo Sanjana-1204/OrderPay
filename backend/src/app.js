@@ -45,7 +45,7 @@ app.use("/api/v1/payments", protect, paymentRoutes);
 // MCP endpoint for Claude
 app.all("/mcp", async (req, res) => {
     const expectedKey = process.env.MCP_API_KEY;
-    const providedKey = req.headers.authorization;
+    const providedKey = req.headers["x-api-key"];
 
     if (!expectedKey || providedKey !== `Bearer ${expectedKey}`) {
         return res.status(401).json({
