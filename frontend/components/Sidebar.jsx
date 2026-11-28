@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import api from "../services/api";
 import {
   LayoutDashboard,
   Users,
@@ -6,7 +7,6 @@ import {
   Wallet,
   CircleDollarSign,
 } from "lucide-react";
-
 const navigation = [
   { name: "Dashboard", path: "/", icon: LayoutDashboard },
   { name: "Clients", path: "/clients", icon: Users },
@@ -15,6 +15,16 @@ const navigation = [
 ];
 
 function Sidebar() {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await api.post("/auth/logout");
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
   return (
     <aside className="w-64 min-h-screen bg-slate-950 text-white flex flex-col">
       {/* Brand */}
@@ -60,10 +70,17 @@ function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="p-5 border-t border-slate-800">
-        <p className="text-sm font-medium">ABC Traders</p>
-        <p className="text-xs text-slate-500 mt-1">Business Workspace</p>
-      </div>
+<div className="p-5 border-t border-slate-800">
+  <p className="text-sm font-medium">ABC Traders</p>
+  <p className="text-xs text-slate-500 mt-1">Business Workspace</p>
+
+  <button
+    onClick={handleLogout}
+    className="w-full mt-5 px-3 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg text-left transition"
+  >
+    Log out
+  </button>
+</div>
     </aside>
   );
 }
